@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB University Guide</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+
+    :root {
+      --bg: #f7f4ef;
+      --ink: #1f2a2e;
+      --muted: #5c6b70;
+      --accent: #f07c4a;
+      --accent-2: #2d6f68;
+      --accent-3: #f6c453;
+      --card: #ffffff;
+      --line: #e3ddd6;
+      --shadow: 0 24px 60px rgba(31, 42, 46, 0.1);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Space Grotesk", sans-serif;
+      background: radial-gradient(circle at top, #fff8ee, var(--bg));
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(247, 244, 239, 0.9);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    nav button,
+    nav a {
+      background: none;
+      border: none;
+      font: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    nav button.active,
+    nav a.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    nav button:hover,
+    nav a:hover {
+      background: rgba(31, 42, 46, 0.08);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 16px;
+      min-width: 220px;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-panel {
+      position: absolute;
+      right: 0;
+      top: 56px;
+      width: 320px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .filter-panel.open {
+      display: block;
+    }
+
+    .filter-panel label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 12px;
+    }
+
+    .filter-panel input,
+    .filter-panel select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 24px 36px;
+      display: grid;
+      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: center;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(2.2rem, 3vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .tag-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .tag {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #fff7e7;
+      border: 1px solid #f1d5b3;
+      font-weight: 600;
+      color: #9a5c1b;
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    .section-title {
+      font-family: "Fraunces", serif;
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(31, 42, 46, 0.06);
+      min-height: 170px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+    }
+
+    .guide {
+      display: none;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .guide.active {
+      display: block;
+    }
+
+    .stepper {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .step {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .step.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fff3ea;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .option {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option.active {
+      border-color: var(--accent);
+      background: #fff3ea;
+      color: #a04b2e;
+      font-weight: 600;
+    }
+
+    .subject-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .group-block {
+      background: #fffaf2;
+      border: 1px solid #f0dfc6;
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .group-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #9a5c1b;
+    }
+
+    .subject-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+    }
+
+    .subject-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .subject-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subject-row select {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: #fff;
+      font-size: 0.85rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field input,
+    .field select {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .table-wrap {
+      margin-top: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: 0 12px 30px rgba(31, 42, 46, 0.06);
+    }
+
+    .uni-table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .uni-table thead th {
+      background: #1f2a2e;
+      color: #fff;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 600;
+    }
+
+    .uni-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .uni-table tbody tr:nth-child(even) {
+      background: #fbf8f2;
+    }
+
+    .result-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: #fff;
+    }
+
+    .result-card.selectable {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .result-card.selectable:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(240, 124, 74, 0.18);
+    }
+
+    .result-card.selectable.active {
+      border-color: var(--accent);
+      background: #fff3ea;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #e7f3f0;
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    .region-select {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      min-width: 240px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 12px 60px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav ul {
+        display: none;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .search-wrap {
+        width: 100%;
+      }
+      .search-input {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <span class="brand-badge">IB</span>
+        <span>IB University Guide</span>
+      </div>
+      <nav>
+        <ul>
+          <li><button class="nav-link active" data-target="home">Home</button></li>
+          <li><button class="nav-link" data-target="guide">Guide</button></li>
+          <li><button class="nav-link" data-target="search">Search</button></li>
+        </ul>
+      </nav>
+      <div class="search-wrap">
+        <input class="search-input" type="text" placeholder="Search universities, majors..." />
+        <button class="filter-btn" type="button">Filters</button>
+        <div class="filter-panel" id="filterPanel">
+          <strong>Search Filters</strong>
+          <label>Budget (USD per year)</label>
+          <input type="range" id="filterBudget" min="5000" max="80000" value="35000" />
+          <div class="section-sub" id="budgetValue">$35,000</div>
+          <label>Minimum IB Score</label>
+          <input type="number" id="filterScore" min="10" max="45" value="30" />
+          <label>Requirements Focus</label>
+          <select id="filterFocus">
+            <option>Subject prerequisites</option>
+            <option>Language proficiency</option>
+            <option>Portfolio / Interview</option>
+            <option>Scholarship availability</option>
+          </select>
+          <label>Region</label>
+          <select id="filterRegion">
+            <option>Any region</option>
+            <option>Arab Countries</option>
+            <option>Africa</option>
+            <option>South America</option>
+            <option>North America</option>
+            <option>Europe</option>
+            <option>Asia</option>
+          </select>
+          <div class="actions">
+            <button class="btn primary" id="applyFilters" type="button">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page">
+      <div class="hero">
+        <div class="hero-card">
+      <h1>Choose a university path that fits your IB profile.</h1>
+          <p>This website is a guide for IB students to map DP, CP, or BTEC results to realistic majors and universities. Build a profile, explore regions, and see which schools fit your grades and subjects.</p>
+          <div class="tag-grid">
+            <div class="tag">Smart Search + Filters</div>
+            <div class="tag">Step-by-step Guide</div>
+            <div class="tag">Regional University Lists</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2 class="section-title">On this page</h2>
+          <p class="section-sub">Two main sections power the experience:</p>
+          <div class="cards">
+            <div class="card">
+              <h3>Search & Filters</h3>
+              <p>Use the top bar to filter universities by price, entry requirements, region, and more.</p>
+            </div>
+            <div class="card">
+              <h3>Guide</h3>
+              <p>Follow the step-by-step guide to enter your pathway, subjects, and grades to unlock recommendations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Why this guide?</h2>
+        <p class="section-sub">Different IB pathways lead to different scoring systems. This guide adapts to DP, CP, and BTEC and highlights majors and universities that match your results.</p>
+        <div class="cards">
+          <div class="card">
+            <h3>DP (Diploma Programme)</h3>
+            <p>Enter six subjects plus TOK/EE letter grades to estimate your final score out of 45.</p>
+          </div>
+          <div class="card">
+            <h3>CP (Career-related Programme)</h3>
+            <p>Focus on your chosen subjects and build a profile total out of 42.</p>
+          </div>
+          <div class="card">
+            <h3>BTEC</h3>
+            <p>Use mathematics and languages as part of the official IB grade. Total is out of 21.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Important notes</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>No admission guarantee</h3>
+            <p>Recommendations are guidance only and do not guarantee admission.</p>
+          </div>
+          <div class="card">
+            <h3>Privacy</h3>
+            <p>Your inputs are processed in the browser and are not stored.</p>
+          </div>
+          <div class="card">
+            <h3>Rankings are one factor</h3>
+            <p>QS rankings are a single input and should be balanced with fit, cost, location, and program details.</p>
+          </div>
+          <div class="card">
+            <h3>Not set in stone</h3>
+            <p>This guide is one way to explore options, not the only way to choose a university.</p>
+          </div>
+          <div class="card">
+            <h3>Hidden fits exist</h3>
+            <p>Not being guided to a university does not mean you are not fit for it.</p>
+          </div>
+          <div class="card">
+            <h3>Do your own research</h3>
+            <p>After recommendations, students should research each university’s official entry requirements and program details.</p>
+          </div>
+          <div class="card">
+            <h3>Potential inaccuracies</h3>
+            <p>There may be inaccuracies in the university guide, so verify details with official sources.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="page guide">
+      <div class="section">
+        <h2 class="section-title">IB University Guide</h2>
+        <p class="section-sub">Move through the steps to generate majors and university matches.</p>
+
+        <div class="stepper">
+          <div class="step active" data-step="1">1. Pathway</div>
+          <div class="step" data-step="2">2. Subjects</div>
+          <div class="step" data-step="3">3. Grades</div>
+          <div class="step" data-step="4">4. Majors</div>
+          <div class="step" data-step="5">5. Sub-major</div>
+          <div class="step" data-step="6">6. Region</div>
+          <div class="step" data-step="7">7. Universities</div>
+        </div>
+
+        <div class="panel" id="step1">
+          <h3>Choose your IB pathway</h3>
+          <p class="section-sub">Pick DP, CP, or BTEC to customize the scoring system and requirements.</p>
+          <div class="options" id="pathOptions">
+            <div class="option" data-value="DP">DP</div>
+            <div class="option" data-value="CP">CP</div>
+            <div class="option" data-value="BTEC">BTEC</div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="toStep2" disabled>Next: Subjects</button>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="step2">
+          <h3>Select your subjects</h3>
+          <p class="section-sub">Pick the subjects you are taking. This helps match you to majors later.</p>
+          <div class="subject-grid" id="subjectGrid"></div>
+          <div class="actions">
+            <button class="btn secondary" data-back="1">Back</button>
+            <button class="btn primary" id="toStep3">Next: Grades</button>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="step3">
+          <h3>Enter grades</h3>
+          <p class="section-sub">Add a grade for each selected subject. For DP, add TOK + EE letter grades.</p>
+          <div class="field-grid" id="gradeGrid"></div>
+          <div class="field-grid" id="coreGrid"></div>
+          <div class="actions">
+            <button class="btn secondary" data-back="2">Back</button>
+            <button class="btn primary" id="toStep4">Next: Majors</button>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="step4">
+          <h3>Recommended majors</h3>
+          <p class="section-sub">Based on your subjects and grades, click a major to continue.</p>
+          <div class="results-grid" id="majorResults"></div>
+          <div class="actions">
+            <button class="btn secondary" data-back="3">Back</button>
+            <button class="btn primary" id="toStep5" disabled>Next: Sub-major</button>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="step5">
+          <h3>Choose a sub-major</h3>
+          <p class="section-sub">Pick a specialization so we can refine the university matches.</p>
+          <div class="results-grid" id="subMajorResults"></div>
+          <div class="actions">
+            <button class="btn secondary" data-back="4">Back</button>
+            <button class="btn primary" id="toStep6" disabled>Next: Region</button>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="step6">
+          <h3>Choose a region or country</h3>
+          <p class="section-sub">Select where you want to study and set an estimated tuition range.</p>
+          <div class="actions">
+            <select class="region-select" id="guideScope">
+              <option value="all">All regions</option>
+              <option value="region">Search by region</option>
+              <option value="country">Search by country</option>
+            </select>
+            <select class="region-select" id="guideRegion"></select>
+            <select class="region-select hidden" id="guideCountry"></select>
+          </div>
+          <div class="actions hidden" id="passportWrap">
+            <select class="region-select" id="passportStatus">
+              <option value="">Are you a passport holder?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+          <div class="actions">
+            <input class="region-select" id="priceMin" type="number" min="0" placeholder="Min price (USD)" />
+            <input class="region-select" id="priceMax" type="number" min="0" placeholder="Max price (USD)" />
+          </div>
+          <div class="actions">
+            <button class="btn secondary" data-back="5">Back</button>
+            <button class="btn primary" id="toStep7" disabled>Next: Universities</button>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="step7">
+          <h3>University matches</h3>
+          <p class="section-sub">QS World University Rankings 2026. These matches prioritize your selected major.</p>
+          <p class="section-sub" id="uniSummary"></p>
+          <div class="table-wrap">
+            <table class="uni-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>University</th>
+                  <th>Region / Fit</th>
+                  <th>Major Fit</th>
+                  <th>Typical Total</th>
+                  <th>Required HL</th>
+                  <th>Required HL Min</th>
+                  <th>Est. Acceptance</th>
+                  <th>Est. Tuition</th>
+                  <th>Country</th>
+                </tr>
+              </thead>
+              <tbody id="uniResults"></tbody>
+            </table>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" data-back="6">Back</button>
+            <button class="btn primary" id="restart">Start Over</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="search" class="page guide">
+      <div class="section">
+        <h2 class="section-title">Search Results</h2>
+        <p class="section-sub" id="searchSummary">Type in the search bar to find universities or majors, or pick a region/country below to list universities.</p>
+        <div class="panel">
+          <h3>Search profile (optional)</h3>
+          <p class="section-sub">Add your pathway, total score, and major to see major-fit and reach/target labels.</p>
+          <div class="field-grid">
+            <div class="field">
+              <label>IB Pathway</label>
+              <select id="searchPath">
+                <option value="DP">DP</option>
+                <option value="CP">CP</option>
+                <option value="BTEC">BTEC</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Total score</label>
+              <input id="searchTotal" type="number" min="0" max="45" value="" placeholder="e.g., 32" />
+            </div>
+            <div class="field">
+              <label>Major</label>
+              <select id="searchMajor"></select>
+            </div>
+          </div>
+          <div class="field-grid" id="searchHLFields"></div>
+        </div>
+        <div class="actions">
+          <select class="region-select" id="searchScope">
+            <option value="">Search all regions/countries</option>
+            <option value="region">Search by region</option>
+            <option value="country">Search by country</option>
+          </select>
+          <select class="region-select hidden" id="searchRegion"></select>
+          <select class="region-select hidden" id="searchCountry"></select>
+          <button class="btn secondary" id="searchScopeGo" type="button">List universities</button>
+        </div>
+        <div class="results-grid" id="searchResults"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    IB University Guide · Prototype interface for advising and planning · Recommendations do not guarantee admission
+  </footer>
+
+  <script src="qs-2026.js"></script>
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const pages = document.querySelectorAll('.page');
+    const filterBtn = document.querySelector('.filter-btn');
+    const filterPanel = document.getElementById('filterPanel');
+    const filterBudget = document.getElementById('filterBudget');
+    const budgetValue = document.getElementById('budgetValue');
+    const filterScore = document.getElementById('filterScore');
+    const filterFocus = document.getElementById('filterFocus');
+    const filterRegion = document.getElementById('filterRegion');
+    const applyFilters = document.getElementById('applyFilters');
+    const searchInput = document.querySelector('.search-input');
+    const searchResults = document.getElementById('searchResults');
+    const searchSummary = document.getElementById('searchSummary');
+    const searchScope = document.getElementById('searchScope');
+    const searchRegion = document.getElementById('searchRegion');
+    const searchCountry = document.getElementById('searchCountry');
+    const searchScopeGo = document.getElementById('searchScopeGo');
+    const searchPath = document.getElementById('searchPath');
+    const searchTotal = document.getElementById('searchTotal');
+    const searchMajor = document.getElementById('searchMajor');
+    const searchHLFields = document.getElementById('searchHLFields');
+
+    filterBtn.addEventListener('click', () => {
+      filterPanel.classList.toggle('open');
+    });
+
+    if (filterBudget && budgetValue) {
+      const updateBudget = () => {
+        const value = Number(filterBudget.value) || 0;
+        budgetValue.textContent = `$${value.toLocaleString()}`;
+      };
+      updateBudget();
+      filterBudget.addEventListener('input', updateBudget);
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+        const target = link.dataset.target;
+        pages.forEach(page => {
+          if (page.id === target) {
+            page.classList.add('active');
+            page.style.display = 'block';
+          } else {
+            page.classList.remove('active');
+            page.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    function showPage(id) {
+      navLinks.forEach(item => item.classList.remove('active'));
+      const activeLink = Array.from(navLinks).find(link => link.dataset.target === id);
+      if (activeLink) activeLink.classList.add('active');
+      pages.forEach(page => {
+        page.style.display = page.id === id ? 'block' : 'none';
+      });
+    }
+
+    const steps = document.querySelectorAll('.step');
+    const stepPanels = [
+      document.getElementById('step1'),
+      document.getElementById('step2'),
+      document.getElementById('step3'),
+      document.getElementById('step4'),
+      document.getElementById('step5'),
+      document.getElementById('step6'),
+      document.getElementById('step7')
+    ];
+
+    const pathOptions = document.querySelectorAll('#pathOptions .option');
+    const toStep2 = document.getElementById('toStep2');
+    const subjectGrid = document.getElementById('subjectGrid');
+    const gradeGrid = document.getElementById('gradeGrid');
+    const coreGrid = document.getElementById('coreGrid');
+    const majorResults = document.getElementById('majorResults');
+    const toStep5 = document.getElementById('toStep5');
+    const subMajorResults = document.getElementById('subMajorResults');
+    const toStep6 = document.getElementById('toStep6');
+    const guideScope = document.getElementById('guideScope');
+    const guideRegion = document.getElementById('guideRegion');
+    const guideCountry = document.getElementById('guideCountry');
+    const passportWrap = document.getElementById('passportWrap');
+    const passportStatus = document.getElementById('passportStatus');
+    const priceMin = document.getElementById('priceMin');
+    const priceMax = document.getElementById('priceMax');
+    const toStep7 = document.getElementById('toStep7');
+    const uniResults = document.getElementById('uniResults');
+    const uniSummary = document.getElementById('uniSummary');
+
+    let selectedPath = '';
+    let selectedSubjects = [];
+    let totalScore = 0;
+    let selectedMajor = '';
+    let selectedSubMajor = '';
+
+    const subjectGroups = [
+      {
+        group: 'Group 1: Studies in Language and Literature',
+        subjects: [
+          { name: 'English', type: 'language' },
+          { name: 'Arabic', type: 'language' }
+        ]
+      },
+      {
+        group: 'Group 2: Language Acquisition',
+        subjects: [
+          { name: 'English', type: 'language' },
+          { name: 'French', type: 'language' },
+          { name: 'Spanish', type: 'language' },
+          { name: 'Arabic', type: 'language' }
+        ]
+      },
+      {
+        group: 'Group 3: Individuals and Societies',
+        subjects: [
+          { name: 'Business Management', type: 'standard' },
+          { name: 'Economics', type: 'standard' },
+          { name: 'Psychology', type: 'standard' },
+          { name: 'Geography', type: 'standard' },
+          { name: 'Global Politics', type: 'standard' },
+          { name: 'History', type: 'standard' },
+          { name: 'Digital Society', type: 'standard' },
+          { name: 'Philosophy', type: 'standard' },
+          { name: 'Social and Cultural Anthropology', type: 'standard' },
+          { name: 'World Religions (SL only)', type: 'standard' }
+        ]
+      },
+      {
+        group: 'Group 4: Sciences',
+        subjects: [
+          { name: 'Biology', type: 'standard' },
+          { name: 'Chemistry', type: 'standard' },
+          { name: 'Physics', type: 'standard' },
+          { name: 'Computer Science', type: 'standard' },
+          { name: 'Sports, Exercise and Health Science', type: 'standard' },
+          { name: 'Environmental Systems and Societies (ESS)', type: 'standard' },
+          { name: 'Design Technology', type: 'standard' }
+        ]
+      },
+      {
+        group: 'Group 5: Mathematics',
+        subjects: [
+          { name: 'Mathematics AA', type: 'standard' },
+          { name: 'Mathematics AI', type: 'standard' }
+        ]
+      },
+      {
+        group: 'Group 6: The Arts',
+        subjects: [
+          { name: 'Dance', type: 'standard' },
+          { name: 'Film', type: 'standard' },
+          { name: 'Music', type: 'standard' },
+          { name: 'Theatre', type: 'standard' },
+          { name: 'Visual Arts', type: 'standard' },
+          { name: 'Literature and Performance (SL only)', type: 'standard' }
+        ]
+      }
+    ];
+
+    const majorsMap = {
+      stem: ['Engineering', 'Computer Science', 'Data Science', 'Architecture'],
+      health: ['Medicine', 'Pharmacy', 'Biomedical Science', 'Public Health'],
+      business: ['Finance', 'Business Analytics', 'Economics', 'Marketing'],
+      arts: ['Graphic Design', 'Media Studies', 'International Relations', 'Law']
+    };
+
+    const subMajorsMap = {
+      Engineering: ['Mechanical Engineering', 'Electrical Engineering', 'Civil Engineering', 'Chemical Engineering', 'Aerospace Engineering'],
+      'Computer Science': ['Software Engineering', 'Cybersecurity', 'Artificial Intelligence', 'Human-Computer Interaction'],
+      'Data Science': ['Data Analytics', 'Machine Learning', 'Business Intelligence'],
+      Architecture: ['Architectural Design', 'Urban Planning', 'Sustainable Architecture'],
+      Medicine: ['General Medicine', 'Surgery', 'Pediatrics', 'Dentistry'],
+      Pharmacy: ['Clinical Pharmacy', 'Pharmaceutical Sciences', 'Pharmacology'],
+      'Biomedical Science': ['Molecular Biology', 'Neuroscience', 'Genetics'],
+      'Public Health': ['Epidemiology', 'Global Health', 'Health Policy'],
+      Finance: ['Corporate Finance', 'Investment Banking', 'FinTech'],
+      'Business Analytics': ['Operations Analytics', 'Marketing Analytics', 'Strategy Analytics'],
+      Economics: ['International Economics', 'Development Economics', 'Econometrics'],
+      Marketing: ['Digital Marketing', 'Brand Management', 'Consumer Analytics'],
+      'Graphic Design': ['Visual Communication', 'UX/UI Design', 'Motion Design'],
+      'Media Studies': ['Journalism', 'Film & TV', 'Digital Media'],
+      'International Relations': ['Diplomacy', 'Security Studies', 'Global Policy'],
+      Law: ['Corporate Law', 'International Law', 'Criminal Law']
+    };
+
+    const mathSubjects = new Set(['Mathematics AA', 'Mathematics AI']);
+    const scienceSubjects = new Set([
+      'Biology',
+      'Chemistry',
+      'Physics',
+      'Computer Science',
+      'Sports, Exercise and Health Science',
+      'Environmental Systems and Societies (ESS)',
+      'Design Technology'
+    ]);
+    const socialSubjects = new Set([
+      'Economics',
+      'Business Management',
+      'Psychology',
+      'Geography',
+      'Global Politics',
+      'History',
+      'Digital Society',
+      'Philosophy',
+      'Social and Cultural Anthropology',
+      'World Religions (SL only)',
+      'Dance',
+      'Film',
+      'Music',
+      'Theatre',
+      'Visual Arts',
+      'Literature and Performance (SL only)'
+    ]);
+    const essName = 'Environmental Systems and Societies (ESS)';
+
+    const majorRequirements = {
+      Engineering: {
+        requiredHLGroups: [['Mathematics AA', 'Mathematics AI'], ['Physics']],
+        preferredHL: ['Chemistry'],
+        preferred: ['Design Technology'],
+        requiredHLMin: 6
+      },
+      'Computer Science': {
+        requiredHLGroups: [['Mathematics AA', 'Mathematics AI']],
+        preferredHL: ['Mathematics AI'],
+        preferred: ['Computer Science', 'Physics'],
+        requiredHLMin: 6
+      },
+      'Data Science': {
+        requiredHLGroups: [['Mathematics AA', 'Mathematics AI']],
+        preferredHL: ['Mathematics AI'],
+        preferred: ['Computer Science', 'Economics'],
+        requiredHLMin: 6
+      },
+      Architecture: {
+        requiredHLGroups: [['Mathematics AA', 'Mathematics AI']],
+        preferredHL: ['Physics'],
+        preferred: ['Visual Arts', 'Design Technology'],
+        requiredHLMin: 6
+      },
+      Medicine: {
+        requiredHLGroups: [['Chemistry'], ['Biology']],
+        preferredHL: ['Mathematics AA', 'Physics'],
+        preferred: [],
+        requiredHLMin: 7
+      },
+      Pharmacy: {
+        requiredHLGroups: [['Chemistry']],
+        preferredHL: ['Biology', 'Mathematics AA'],
+        preferred: [],
+        requiredHLMin: 6
+      },
+      'Biomedical Science': {
+        requiredHLGroups: [['Biology']],
+        preferredHL: ['Chemistry', 'Mathematics AA'],
+        preferred: [],
+        requiredHLMin: 6
+      },
+      'Public Health': {
+        requiredHLGroups: [['Biology']],
+        preferredHL: ['Chemistry'],
+        preferred: ['Environmental Systems and Societies (ESS)'],
+        requiredHLMin: 6
+      },
+      Finance: {
+        requiredHLGroups: [['Mathematics AA', 'Mathematics AI']],
+        preferredHL: ['Economics'],
+        preferred: ['Business Management'],
+        requiredHLMin: 6
+      },
+      'Business Analytics': {
+        requiredHLGroups: [['Mathematics AA', 'Mathematics AI']],
+        preferredHL: ['Economics'],
+        preferred: ['Business Management', 'Computer Science'],
+        requiredHLMin: 6
+      },
+      Economics: {
+        requiredHLGroups: [['Mathematics AA', 'Mathematics AI']],
+        preferredHL: ['Economics'],
+        preferred: ['Business Management'],
+        requiredHLMin: 6
+      },
+      Marketing: {
+        requiredHLGroups: [['Economics']],
+        preferredHL: ['Mathematics AA'],
+        preferred: ['Business Management', 'Psychology', 'Digital Society'],
+        requiredHLMin: 6
+      },
+      'Graphic Design': {
+        requiredHLGroups: [],
+        preferredHL: ['Visual Arts'],
+        preferred: ['Design Technology', 'Film'],
+        requiredHLMin: 6
+      },
+      'Media Studies': {
+        requiredHLGroups: [],
+        preferredHL: ['English'],
+        preferred: ['Psychology', 'Film', 'Digital Society'],
+        requiredHLMin: 6
+      },
+      'International Relations': {
+        requiredHLGroups: [],
+        preferredHL: ['English'],
+        preferred: ['History', 'Global Politics', 'Economics', 'Geography'],
+        requiredHLMin: 6
+      },
+      Law: {
+        requiredHLGroups: [],
+        preferredHL: ['English'],
+        preferred: ['History', 'Global Politics', 'Economics'],
+        requiredHLMin: 6
+      }
+    };
+
+    const qsUniversities = Array.isArray(window.QS2026) ? window.QS2026 : [];
+    const extraJordanUniversities = [
+      { name: 'Al al-Bayt University', country: 'Jordan', region: 'Asia', status: 'Public', scores: {} },
+      { name: 'Al-Hussein Bin Talal University', country: 'Jordan', region: 'Asia', status: 'Public', scores: {} },
+      { name: 'Tafila Technical University', country: 'Jordan', region: 'Asia', status: 'Public', scores: {} },
+      { name: 'Al-Israa University', country: 'Jordan', region: 'Asia', status: 'Private', scores: {} },
+      { name: 'Philadelphia University', country: 'Jordan', region: 'Asia', status: 'Private', scores: {} },
+      { name: 'Jerash University', country: 'Jordan', region: 'Asia', status: 'Private', scores: {} },
+      { name: 'Irbid National University', country: 'Jordan', region: 'Asia', status: 'Private', scores: {} },
+      { name: 'American University of Madaba', country: 'Jordan', region: 'Asia', status: 'Private', scores: {} },
+      { name: 'Ajloun National University', country: 'Jordan', region: 'Asia', status: 'Private', scores: {} },
+      { name: 'Aqaba University of Technology', country: 'Jordan', region: 'Asia', status: 'Private', scores: {} },
+      { name: 'Aqaba Medical Sciences University', country: 'Jordan', region: 'Asia', status: 'Private', scores: {} },
+      { name: 'Ibn Sina University for Medical Sciences', country: 'Jordan', region: 'Asia', status: 'Private', scores: {} },
+      { name: 'Al-Hussein Technical University', country: 'Jordan', region: 'Asia', status: 'Special Law', scores: {} },
+      { name: 'World Islamic Sciences University', country: 'Jordan', region: 'Asia', status: 'Special Law', scores: {} },
+      { name: 'Arab Open University', country: 'Jordan', region: 'Asia', status: 'Regional', scores: {} }
+    ];
+
+    function normalizeName(name) {
+      return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function mergeUniversities(baseList, extras) {
+      const seen = new Set(baseList.map(item => normalizeName(item.name)));
+      const merged = [...baseList];
+      extras.forEach(extra => {
+        const key = normalizeName(extra.name);
+        if (!seen.has(key)) {
+          merged.push({ ...extra, rank: null });
+          seen.add(key);
+        }
+      });
+      return merged;
+    }
+
+    const allUniversitiesData = mergeUniversities(qsUniversities, extraJordanUniversities);
+    const USD_TO_JOD = 0.7090;
+    const universityIndex = new Map(allUniversitiesData.map(entry => [normalizeName(entry.name), entry]));
+
+    const majorWeights = {
+      Engineering: { cpfscore: 0.3, irnscore: 0.2, arscore: 0.2, fsrscore: 0.2, erscore: 0.1 },
+      'Computer Science': { cpfscore: 0.3, irnscore: 0.2, arscore: 0.2, fsrscore: 0.2, erscore: 0.1 },
+      'Data Science': { cpfscore: 0.3, irnscore: 0.2, arscore: 0.2, fsrscore: 0.2, erscore: 0.1 },
+      Architecture: { arscore: 0.3, erscore: 0.2, fsrscore: 0.2, irnscore: 0.2, susscore: 0.1 },
+      Medicine: { arscore: 0.3, cpfscore: 0.25, irnscore: 0.2, fsrscore: 0.15, erscore: 0.1 },
+      Pharmacy: { arscore: 0.3, cpfscore: 0.25, irnscore: 0.2, fsrscore: 0.15, erscore: 0.1 },
+      'Biomedical Science': { arscore: 0.3, cpfscore: 0.25, irnscore: 0.2, fsrscore: 0.15, erscore: 0.1 },
+      'Public Health': { arscore: 0.25, cpfscore: 0.2, irnscore: 0.2, fsrscore: 0.15, susscore: 0.2 },
+      Finance: { erscore: 0.35, eoscore: 0.25, arscore: 0.2, fsrscore: 0.1, irnscore: 0.1 },
+      'Business Analytics': { erscore: 0.3, eoscore: 0.25, arscore: 0.2, cpfscore: 0.15, irnscore: 0.1 },
+      Economics: { arscore: 0.3, erscore: 0.25, eoscore: 0.2, irnscore: 0.15, fsrscore: 0.1 },
+      Marketing: { erscore: 0.35, eoscore: 0.25, arscore: 0.2, isdscore: 0.1, irnscore: 0.1 },
+      'Graphic Design': { arscore: 0.35, isdscore: 0.2, erscore: 0.2, susscore: 0.15, irnscore: 0.1 },
+      'Media Studies': { arscore: 0.3, isdscore: 0.2, erscore: 0.2, irnscore: 0.2, eoscore: 0.1 },
+      'International Relations': { arscore: 0.3, isdscore: 0.25, irnscore: 0.2, erscore: 0.15, eoscore: 0.1 },
+      Law: { arscore: 0.35, erscore: 0.25, eoscore: 0.2, isdscore: 0.1, irnscore: 0.1 }
+    };
+
+    const allMajors = Array.from(new Set(Object.values(majorsMap).flat()));
+    const allUniversities = allUniversitiesData.map(item => item.name);
+    const searchCorpus = [
+      ...allUniversities.map(name => ({ type: 'University', name })),
+      ...allMajors.map(name => ({ type: 'Major', name }))
+    ];
+
+    const regionOptions = ['Arab Countries', 'Africa', 'South America', 'North America', 'Europe', 'Asia'];
+    const countryOptions = Array.from(new Set(allUniversitiesData.map(item => item.country).filter(Boolean))).sort();
+
+    function populateSearchFilters() {
+      if (searchRegion) {
+        searchRegion.innerHTML = '<option value="">Select a region</option>' + regionOptions.map(region => `<option value="${region}">${region}</option>`).join('');
+      }
+      if (searchCountry) {
+        searchCountry.innerHTML = '<option value="">Select a country</option>' + countryOptions.map(country => `<option value="${country}">${country}</option>`).join('');
+      }
+      if (guideRegion) {
+        guideRegion.innerHTML = '<option value="">Select a region</option>' + regionOptions.map(region => `<option value="${region}">${region}</option>`).join('');
+      }
+      if (guideCountry) {
+        guideCountry.innerHTML = '<option value="">Select a country</option>' + countryOptions.map(country => `<option value="${country}">${country}</option>`).join('');
+      }
+      if (searchMajor) {
+        searchMajor.innerHTML = '<option value="">Select a major</option>' + allMajors.map(major => `<option value="${major}">${major}</option>`).join('');
+      }
+    }
+
+    function setStep(stepIndex) {
+      steps.forEach(step => step.classList.remove('active'));
+      stepPanels.forEach(panel => panel.classList.add('hidden'));
+      steps[stepIndex].classList.add('active');
+      stepPanels[stepIndex].classList.remove('hidden');
+    }
+
+    pathOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        pathOptions.forEach(item => item.classList.remove('active'));
+        option.classList.add('active');
+        selectedPath = option.dataset.value;
+        toStep2.disabled = false;
+      });
+    });
+
+    toStep2.addEventListener('click', () => {
+      buildSubjects();
+      setStep(1);
+    });
+
+    document.querySelectorAll('[data-back]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const backStep = Number(btn.dataset.back) - 1;
+        setStep(backStep);
+      });
+    });
+
+    document.getElementById('toStep3').addEventListener('click', () => {
+      selectedSubjects = Array.from(subjectGrid.querySelectorAll('input[type="checkbox"]:checked')).map(input => {
+        const row = input.closest('.subject-row');
+        const level = row.querySelector('.level-select').value;
+        const trackSelect = row.querySelector('.track-select');
+        const track = trackSelect ? trackSelect.value : '';
+        return {
+          name: input.value,
+          level,
+          track,
+          type: input.dataset.type
+        };
+      });
+      const validation = validateSubjectSelection(selectedSubjects);
+      if (!validation.ok) {
+        alert(validation.message);
+        return;
+      }
+      buildGrades();
+      setStep(2);
+    });
+
+    document.getElementById('toStep4').addEventListener('click', () => {
+      totalScore = calculateScore();
+      buildMajors();
+      setStep(3);
+    });
+
+    document.getElementById('toStep5').addEventListener('click', () => {
+      buildSubMajors();
+      setStep(4);
+    });
+
+    function updateGuideRegionState() {
+      const mode = guideScope.value;
+      guideRegion.classList.toggle('hidden', mode !== 'region');
+      guideCountry.classList.toggle('hidden', mode !== 'country');
+      if (passportWrap) {
+        passportWrap.classList.toggle('hidden', mode !== 'country');
+      }
+      updatePricePlaceholders();
+      const hasSelection = mode === 'region'
+        ? !!guideRegion.value
+        : mode === 'country'
+          ? !!guideCountry.value && !!passportStatus.value
+          : true;
+      toStep7.disabled = !hasSelection;
+    }
+
+    guideScope.addEventListener('change', () => {
+      if (guideScope.value === 'region') {
+        guideCountry.value = '';
+        if (passportStatus) passportStatus.value = '';
+      } else if (guideScope.value === 'country') {
+        guideRegion.value = '';
+      } else {
+        guideRegion.value = '';
+        guideCountry.value = '';
+        if (passportStatus) passportStatus.value = '';
+      }
+      updateGuideRegionState();
+    });
+
+    guideRegion.addEventListener('change', updateGuideRegionState);
+    guideCountry.addEventListener('change', updateGuideRegionState);
+    if (passportStatus) {
+      passportStatus.addEventListener('change', updateGuideRegionState);
+    }
+
+    toStep6.addEventListener('click', () => {
+      setStep(5);
+    });
+
+    toStep7.addEventListener('click', () => {
+      buildUniversities();
+      setStep(6);
+    });
+
+    document.getElementById('restart').addEventListener('click', () => {
+      location.reload();
+    });
+
+    searchInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        runSearch(searchInput.value.trim());
+      }
+    });
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim();
+      if (query.length >= 2) {
+        runSearch(query);
+      }
+    });
+
+    if (searchScope) {
+      populateSearchFilters();
+      updateGuideRegionState();
+      searchScope.addEventListener('change', () => {
+        const mode = searchScope.value;
+        searchRegion.classList.toggle('hidden', mode !== 'region');
+        searchCountry.classList.toggle('hidden', mode !== 'country');
+        if (mode === 'region') searchCountry.value = '';
+        if (mode === 'country') searchRegion.value = '';
+        runScopeSearch();
+      });
+      searchRegion.addEventListener('change', runScopeSearch);
+      searchCountry.addEventListener('change', runScopeSearch);
+      if (searchScopeGo) {
+        searchScopeGo.addEventListener('click', runScopeSearch);
+      }
+    }
+
+    if (searchMajor) {
+      searchMajor.addEventListener('change', () => {
+        buildSearchHLFields();
+        const query = searchInput.value.trim();
+        if (query.length >= 2 && !searchScope.value) {
+          runSearch(query);
+        }
+      });
+    }
+    if (searchTotal) {
+      searchTotal.addEventListener('input', () => {
+        const query = searchInput.value.trim();
+        if (query.length >= 2 && !searchScope.value) {
+          runSearch(query);
+        }
+      });
+    }
+
+    if (applyFilters) {
+      applyFilters.addEventListener('click', () => {
+        filterPanel.classList.remove('open');
+        runFilterSearch();
+      });
+    }
+
+    function buildSubjects() {
+      subjectGrid.innerHTML = '';
+      const availableGroups = selectedPath === 'BTEC'
+        ? subjectGroups.filter(group => group.group.startsWith('Group 1') || group.group.startsWith('Group 2') || group.group.startsWith('Group 5'))
+        : subjectGroups;
+
+      availableGroups.forEach(group => {
+        const block = document.createElement('div');
+        block.className = 'group-block';
+
+        const title = document.createElement('div');
+        title.className = 'group-title';
+        title.textContent = group.group;
+        block.appendChild(title);
+
+        group.subjects.forEach(subject => {
+          const row = document.createElement('div');
+          row.className = 'subject-row';
+
+          const label = document.createElement('label');
+          label.innerHTML = `<input type="checkbox" value="${subject.name}" data-type="${subject.type}"> ${subject.name}`;
+
+          const levelSelect = document.createElement('select');
+          levelSelect.className = 'level-select';
+          levelSelect.innerHTML = `
+            <option value="HL">HL</option>
+            <option value="SL">SL</option>
+          `;
+
+          row.appendChild(label);
+          row.appendChild(levelSelect);
+
+          if (subject.type === 'language') {
+            const trackSelect = document.createElement('select');
+            trackSelect.className = 'track-select';
+            trackSelect.innerHTML = `
+              <option value="A">A</option>
+              <option value="B">B</option>
+            `;
+            row.appendChild(trackSelect);
+          } else {
+            const spacer = document.createElement('div');
+            row.appendChild(spacer);
+          }
+
+          block.appendChild(row);
+        });
+
+        subjectGrid.appendChild(block);
+      });
+    }
+
+    function validateSubjectSelection(subjects) {
+      if (!subjects.length) {
+        return { ok: false, message: 'Select your subjects before continuing.' };
+      }
+
+      if (selectedPath === 'BTEC') {
+        if (subjects.length !== 3) {
+          return { ok: false, message: 'Select exactly 3 subjects for BTEC (Groups 1, 2, and 5).' };
+        }
+      } else if (subjects.length !== 6) {
+        return { ok: false, message: 'Select exactly 6 subjects.' };
+      }
+
+      const languageCount = subjects.filter(subject => subject.type === 'language').length;
+      if (selectedPath === 'BTEC') {
+        if (languageCount !== 2) {
+          return { ok: false, message: 'Select exactly 2 language subjects for BTEC.' };
+        }
+      } else if (languageCount !== 2) {
+        return { ok: false, message: 'Select exactly 2 language subjects.' };
+      }
+
+      const mathCount = subjects.filter(subject => mathSubjects.has(subject.name)).length;
+      if (mathCount !== 1) {
+        return { ok: false, message: 'Select exactly 1 Mathematics course.' };
+      }
+
+      if (selectedPath === 'BTEC') {
+        return { ok: true };
+      }
+
+      const essSelected = subjects.some(subject => subject.name === essName);
+      const scienceCount = subjects.filter(subject => scienceSubjects.has(subject.name)).length;
+      const socialCount = subjects.filter(subject => socialSubjects.has(subject.name)).length;
+
+      const baseScience = scienceCount - (essSelected ? 1 : 0);
+      const baseSocial = socialCount;
+
+      const options = essSelected
+        ? [
+            { science: baseScience + 1, social: baseSocial },
+            { science: baseScience, social: baseSocial + 1 }
+          ]
+        : [{ science: baseScience, social: baseSocial }];
+
+      const meets = options.some(option =>
+        (option.science === 2 && option.social === 1) ||
+        (option.science === 1 && option.social === 2)
+      );
+
+      if (!meets) {
+        return {
+          ok: false,
+          message: 'Select either 2 sciences + 1 arts/social, or 1 science + 2 arts/social. ESS can count as either.'
+        };
+      }
+
+      return { ok: true };
+    }
+
+    function buildGrades() {
+      gradeGrid.innerHTML = '';
+      coreGrid.innerHTML = '';
+      selectedSubjects.forEach(subject => {
+        const field = document.createElement('div');
+        field.className = 'field';
+        const suffix = subject.track ? ` (${subject.track})` : '';
+        field.innerHTML = `<label>${subject.name} ${subject.level}${suffix}</label><input type="number" min="1" max="7" value="5">`;
+        gradeGrid.appendChild(field);
+      });
+
+      if (selectedPath === 'DP') {
+        const tokField = document.createElement('div');
+        tokField.className = 'field';
+        tokField.innerHTML = `
+          <label>TOK letter grade</label>
+          <select id="tokGrade">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+          </select>
+        `;
+        const eeField = document.createElement('div');
+        eeField.className = 'field';
+        eeField.innerHTML = `
+          <label>EE letter grade</label>
+          <select id="eeGrade">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+          </select>
+        `;
+        coreGrid.appendChild(tokField);
+        coreGrid.appendChild(eeField);
+      }
+    }
+
+    function calculateScore() {
+      const subjectScores = Array.from(gradeGrid.querySelectorAll('input')).map(input => Number(input.value) || 0);
+      const subjectTotal = subjectScores.reduce((sum, score) => sum + score, 0);
+
+      if (selectedPath === 'DP') {
+        const tok = document.getElementById('tokGrade').value;
+        const ee = document.getElementById('eeGrade').value;
+        const corePoints = getCorePoints(tok, ee);
+        return Math.min(subjectTotal + corePoints, 45);
+      }
+
+      if (selectedPath === 'CP') {
+        return Math.min(subjectTotal, 42);
+      }
+
+      return Math.min(subjectTotal, 21);
+    }
+
+    function getCorePoints(tok, ee) {
+      const matrix = {
+        'A,A': 3,
+        'A,B': 3,
+        'A,C': 2,
+        'A,D': 1,
+        'A,E': 0,
+        'B,A': 3,
+        'B,B': 2,
+        'B,C': 2,
+        'B,D': 1,
+        'B,E': 0,
+        'C,A': 2,
+        'C,B': 2,
+        'C,C': 1,
+        'C,D': 0,
+        'C,E': 0,
+        'D,A': 1,
+        'D,B': 1,
+        'D,C': 0,
+        'D,D': 0,
+        'D,E': 0,
+        'E,A': 0,
+        'E,B': 0,
+        'E,C': 0,
+        'E,D': 0,
+        'E,E': 0
+      };
+      return matrix[`${tok},${ee}`] ?? 0;
+    }
+
+    function buildMajors() {
+      majorResults.innerHTML = '';
+      selectedMajor = '';
+      selectedSubMajor = '';
+      toStep5.disabled = true;
+
+      const hasHL = name => selectedSubjects.some(subject => subject.name === name && subject.level === 'HL');
+      const hasSubject = name => selectedSubjects.some(subject => subject.name === name);
+
+      const majorsWithScores = allMajors.map(major => {
+        const req = majorRequirements[major] || { requiredHLGroups: [], preferredHL: [], preferred: [] };
+        const groups = req.requiredHLGroups && req.requiredHLGroups.length
+          ? req.requiredHLGroups
+          : [];
+        const reqTotal = groups.length;
+        const reqMet = groups.filter(group => group.some(subject => hasHL(subject))).length;
+        const reqTotalForScore = reqTotal || 1;
+        const preferredHL = req.preferredHL.filter(subject => hasHL(subject)).length;
+        const preferred = req.preferred.filter(subject => hasSubject(subject)).length;
+        const score = (reqMet / reqTotalForScore) * 60 + preferredHL * 8 + preferred * 4;
+        return { major, score, reqMet, reqTotal };
+      });
+
+      const filtered = majorsWithScores
+        .filter(item => item.reqTotal === 0 || item.reqMet === item.reqTotal)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 8);
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'result-card selectable';
+        const matchLabel = `${item.reqMet}/${item.reqTotal} required HL matched`;
+        card.innerHTML = `<strong>${item.major}</strong><div class="badge">${matchLabel}</div>`;
+        card.addEventListener('click', () => {
+          selectedMajor = item.major;
+          document.querySelectorAll('.result-card.selectable').forEach(item => item.classList.remove('active'));
+          card.classList.add('active');
+          toStep5.disabled = false;
+        });
+        majorResults.appendChild(card);
+      });
+
+      if (!filtered.length) {
+        majorResults.innerHTML = '<p>Select more HL subjects to see major recommendations.</p>';
+      }
+    }
+
+    function buildSubMajors() {
+      subMajorResults.innerHTML = '';
+      selectedSubMajor = '';
+      toStep6.disabled = true;
+
+      const list = subMajorsMap[selectedMajor] || [];
+      list.forEach(sub => {
+        const card = document.createElement('div');
+        card.className = 'result-card selectable';
+        card.innerHTML = `<strong>${sub}</strong><div class="badge">Sub-major</div>`;
+        card.addEventListener('click', () => {
+          selectedSubMajor = sub;
+          document.querySelectorAll('#subMajorResults .result-card.selectable').forEach(item => item.classList.remove('active'));
+          card.classList.add('active');
+          toStep6.disabled = false;
+        });
+        subMajorResults.appendChild(card);
+      });
+
+      if (!list.length) {
+        subMajorResults.innerHTML = '<p>No sub-majors available for this selection.</p>';
+        toStep6.disabled = false;
+      }
+    }
+
+    const northAmerica = new Set([
+      'United States of America', 'Canada', 'Mexico', 'Greenland'
+    ]);
+    const southAmerica = new Set([
+      'Argentina', 'Bolivia', 'Brazil', 'Chile', 'Colombia', 'Ecuador', 'Guyana',
+      'Paraguay', 'Peru', 'Suriname', 'Uruguay', 'Venezuela'
+    ]);
+    const arabCountries = new Set([
+      'Algeria', 'Bahrain', 'Comoros', 'Djibouti', 'Egypt', 'Iraq', 'Jordan', 'Kuwait',
+      'Lebanon', 'Libya', 'Mauritania', 'Morocco', 'Oman', 'Palestine', 'Qatar',
+      'Saudi Arabia', 'Somalia', 'Sudan', 'Syria', 'Tunisia', 'United Arab Emirates',
+      'Yemen'
+    ]);
+
+    function mapRegion(country, region) {
+      if (arabCountries.has(country)) return 'Arab Countries';
+      if (southAmerica.has(country)) return 'South America';
+      if (northAmerica.has(country)) return 'North America';
+      if (region === 'Europe') return 'Europe';
+      if (region === 'Asia') return 'Asia';
+      if (region === 'Africa') return 'Africa';
+      return region || 'Other';
+    }
+
+    function scoreForMajor(entry, major) {
+      const weights = majorWeights[major] || {
+        arscore: 0.25, erscore: 0.2, cpfscore: 0.2, irnscore: 0.15, fsrscore: 0.1, eoscore: 0.1
+      };
+      let score = 0;
+      let totalWeight = 0;
+      Object.entries(weights).forEach(([key, weight]) => {
+        const value = entry.scores?.[key];
+        if (typeof value === 'number') {
+          score += value * weight;
+          totalWeight += weight;
+        }
+      });
+      if (!totalWeight) return 55;
+      return score / totalWeight;
+    }
+
+    function parseRank(value) {
+      if (!value) return 9999;
+      const cleaned = String(value).replace('=', '');
+      const match = cleaned.match(/\d+/);
+      return match ? Number(match[0]) : 9999;
+    }
+
+    function expectedScoreThreshold(rank, path) {
+      const r = rank || 9999;
+      const thresholds = path === 'DP'
+        ? [
+            { max: 10, score: 42 },
+            { max: 50, score: 40 },
+            { max: 100, score: 38 },
+            { max: 200, score: 35 },
+            { max: 500, score: 32 },
+            { max: 1000, score: 30 },
+            { max: 2000, score: 28 }
+          ]
+        : path === 'CP'
+          ? [
+              { max: 10, score: 40 },
+              { max: 50, score: 38 },
+              { max: 100, score: 36 },
+              { max: 200, score: 33 },
+              { max: 500, score: 30 },
+              { max: 1000, score: 28 },
+              { max: 2000, score: 26 }
+            ]
+          : [
+              { max: 10, score: 19 },
+              { max: 50, score: 18 },
+              { max: 100, score: 17 },
+              { max: 200, score: 16 },
+              { max: 500, score: 15 },
+              { max: 1000, score: 14 },
+              { max: 2000, score: 13 }
+            ];
+      const found = thresholds.find(item => r <= item.max);
+      return found ? found.score : thresholds[thresholds.length - 1].score;
+    }
+
+    function estimateTuition(entry, residency) {
+      const region = mapRegion(entry.country, entry.region);
+      const isPrivate = String(entry.status || '').toLowerCase().includes('private');
+      const base = {
+        'North America': 42000,
+        Europe: 20000,
+        Asia: 18000,
+        Africa: 12000,
+        'South America': 14000,
+        'Arab Countries': 22000,
+        Other: 20000
+      }[region] || 20000;
+      const residentMultiplier = residency === 'domestic' ? 0.75 : 1.2;
+      const sectorMultiplier = isPrivate ? 1.1 : 0.9;
+      return base * residentMultiplier * sectorMultiplier;
+    }
+
+    function estimateAcceptanceRate(rankValue) {
+      if (!rankValue || rankValue >= 9000) return '—';
+      if (rankValue <= 10) return '5–12%';
+      if (rankValue <= 50) return '8–20%';
+      if (rankValue <= 100) return '12–28%';
+      if (rankValue <= 200) return '18–35%';
+      if (rankValue <= 500) return '30–55%';
+      if (rankValue <= 1000) return '45–70%';
+      return '55–80%';
+    }
+
+    function isJordanMode() {
+      return guideScope?.value === 'country' && guideCountry?.value === 'Jordan';
+    }
+
+    function updatePricePlaceholders() {
+      if (!priceMin || !priceMax) return;
+      if (isJordanMode()) {
+        priceMin.placeholder = 'Min price (JOD)';
+        priceMax.placeholder = 'Max price (JOD)';
+      } else {
+        priceMin.placeholder = 'Min price (USD)';
+        priceMax.placeholder = 'Max price (USD)';
+      }
+    }
+
+    function getSubjectGradeMap() {
+      const map = {};
+      const gradeInputs = Array.from(gradeGrid.querySelectorAll('input'));
+      gradeInputs.forEach((input, index) => {
+        const subject = selectedSubjects[index];
+        if (subject) {
+          map[subject.name] = Number(input.value) || 0;
+        }
+      });
+      return map;
+    }
+
+    function buildUniversities() {
+      uniResults.innerHTML = '';
+      if (uniSummary) {
+        const majorText = selectedMajor ? `Major: ${selectedMajor}` : 'Major not set';
+        const subText = selectedSubMajor ? ` · Sub-major: ${selectedSubMajor}` : '';
+        const residencyLabel = guideScope.value === 'country'
+          ? passportStatus?.value === 'yes'
+            ? 'Domestic (passport holder)'
+            : 'International'
+          : 'International';
+        const currencyLabel = isJordanMode() ? 'JOD' : 'USD';
+        uniSummary.textContent = `${majorText}${subText} · Tuition view: ${residencyLabel} · Currency: ${currencyLabel}`;
+      }
+      const normalized = allUniversitiesData.map(entry => ({
+        ...entry,
+        mappedRegion: mapRegion(entry.country, entry.region)
+      }));
+
+      const mode = guideScope.value;
+      let filtered = normalized;
+      if (mode === 'region') {
+        if (!guideRegion.value) return;
+        filtered = normalized.filter(entry => entry.mappedRegion === guideRegion.value);
+      } else if (mode === 'country') {
+        if (!guideCountry.value) return;
+        filtered = normalized.filter(entry => entry.country === guideCountry.value);
+      }
+      const residency = mode === 'country' && passportStatus?.value === 'yes' ? 'domestic' : 'international';
+
+      const minInput = Number(priceMin.value) || 0;
+      const maxInput = Number(priceMax.value) || Infinity;
+      const priceScale = isJordanMode() ? USD_TO_JOD : 1;
+      const minPrice = minInput / priceScale;
+      const maxPrice = maxInput === Infinity ? Infinity : maxInput / priceScale;
+      const grades = getSubjectGradeMap();
+      const majorReq = majorRequirements[selectedMajor] || { requiredHLGroups: [] };
+      const requiredHLText = formatRequiredHL(majorReq.requiredHLGroups || []);
+
+      const totalBuffer = 2;
+
+      const ranked = filtered
+        .map(entry => ({
+          ...entry,
+          majorScore: scoreForMajor(entry, selectedMajor),
+          rankValue: parseRank(entry.rank),
+          tuition: estimateTuition(entry, residency)
+        }))
+        .filter(entry => entry.majorScore > 0 && entry.tuition >= minPrice && entry.tuition <= maxPrice)
+        .map(entry => {
+          const threshold = expectedScoreThreshold(entry.rankValue, selectedPath);
+          const scoreGap = totalScore - threshold;
+          if (scoreGap < -totalBuffer) {
+            return null;
+          }
+          const groups = majorReq.requiredHLGroups && majorReq.requiredHLGroups.length
+            ? majorReq.requiredHLGroups
+            : [];
+          const groupGrades = groups.map(group => {
+            const values = group.map(subject => grades[subject] || 0);
+            return Math.max(...values);
+          });
+          const minRequired = groupGrades.length ? Math.min(...groupGrades) : 7;
+          const minRequiredTarget = majorReq.requiredHLMin || 6;
+          const allowedMin = Math.max(minRequiredTarget - 2, 5);
+          if (minRequired < allowedMin) {
+            return null;
+          }
+          const scoreMultiplier = Math.min(1, totalScore / threshold);
+          const subjectFactor = Math.min(1, minRequired / minRequiredTarget);
+          const fitScore = entry.majorScore * scoreMultiplier * subjectFactor;
+          const eligibility = scoreGap >= 2 ? 'Likely' : scoreGap >= 0 ? 'Target' : 'Reach';
+          return { ...entry, fitScore, threshold, minRequired, eligibility };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.fitScore - a.fitScore)
+        .slice(0, 20);
+
+      ranked.forEach(entry => {
+        const scoreText = entry.fitScore ? entry.fitScore.toFixed(1) : 'N/A';
+        const displayCurrency = isJordanMode() ? 'JOD' : 'USD';
+        const displayTuition = isJordanMode() ? entry.tuition * USD_TO_JOD : entry.tuition;
+        const acceptance = estimateAcceptanceRate(entry.rankValue);
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${entry.rank || '—'}</td>
+          <td><strong>${entry.name}</strong></td>
+          <td><span class="badge">${entry.mappedRegion} · ${entry.eligibility}</span></td>
+          <td>${scoreText}</td>
+          <td>${entry.threshold}+</td>
+          <td>${requiredHLText || 'None'}</td>
+          <td>${entry.minRequired}</td>
+          <td>${acceptance}</td>
+          <td>${displayCurrency} ${Math.round(displayTuition).toLocaleString()}</td>
+          <td>${entry.country}</td>
+        `;
+        uniResults.appendChild(row);
+      });
+
+      if (!ranked.length) {
+        uniResults.innerHTML = '<tr><td colspan="10">No realistic matches found. Try All regions, widen price range, or select a different major.</td></tr>';
+      }
+    }
+
+    function formatRequiredHL(groups) {
+      if (!groups || !groups.length) return '';
+      return groups
+        .map(group => {
+          if (!group.length) return '';
+          if (group.length === 1) return group[0];
+          const short = group
+            .map(subject => subject.replace('Mathematics ', 'Math '))
+            .join('/');
+          return short;
+        })
+        .filter(Boolean)
+        .join(' + ');
+    }
+
+    function runSearch(query) {
+      if (!searchResults || !searchSummary) return;
+      if (searchScope && searchScope.value) {
+        runScopeSearch();
+        return;
+      }
+      if (!query) {
+        searchSummary.textContent = 'Type in the search bar to find universities or majors.';
+        searchResults.innerHTML = '';
+        return;
+      }
+
+      const ranked = searchCorpus
+        .map(item => ({
+          ...item,
+          score: similarityScore(query, item.name)
+        }))
+        .filter(item => item.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 10);
+
+      searchSummary.textContent = ranked.length
+        ? `Top matches for "${query}":`
+        : `No close matches found for "${query}".`;
+
+      searchResults.innerHTML = '';
+      const profile = getSearchProfile();
+      ranked.forEach(result => {
+        const card = document.createElement('div');
+        card.className = 'result-card';
+        if (result.type === 'University') {
+          const entry = universityIndex.get(normalizeName(result.name));
+          if (entry) {
+            const info = profile ? computeSearchMatchInfo(entry, profile) : null;
+            const mapped = mapRegion(entry.country, entry.region);
+            card.innerHTML = `
+              <strong>${entry.name}</strong>
+              <div class="badge">${mapped}${info?.eligibility ? ` · ${info.eligibility}` : ''}</div>
+              ${info ? `<p class="section-sub">Major fit score: ${info.fitScore.toFixed(1)}</p>` : ''}
+              ${info ? `<p class="section-sub">Typical total needed: ${info.threshold}+</p>` : ''}
+              ${info ? `<p class="section-sub">Required HL: ${info.requiredHLText || 'None'} · Your HL min: ${info.minRequired || '—'}</p>` : ''}
+              <p class="section-sub">${entry.country}</p>
+            `;
+          } else {
+            card.innerHTML = `<strong>${result.name}</strong><div class="badge">University</div>`;
+          }
+        } else {
+          card.innerHTML = `<strong>${result.name}</strong><div class="badge">${result.type}</div>`;
+        }
+        searchResults.appendChild(card);
+      });
+
+      showPage('search');
+    }
+
+    function runScopeSearch() {
+      const mode = searchScope.value;
+      if (!mode) return;
+      if (mode === 'region' && !searchRegion.value) return;
+      if (mode === 'country' && !searchCountry.value) return;
+
+      const list = allUniversitiesData.filter(entry => {
+        const mapped = mapRegion(entry.country, entry.region);
+        if (mode === 'region') return mapped === searchRegion.value;
+        if (mode === 'country') return entry.country === searchCountry.value;
+        return false;
+      });
+
+      searchSummary.textContent = mode === 'region'
+        ? `Universities in ${searchRegion.value} (showing up to 50):`
+        : `Universities in ${searchCountry.value} (showing up to 50):`;
+
+      searchResults.innerHTML = '';
+      const profile = getSearchProfile();
+      list.slice(0, 50).forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'result-card';
+        const info = profile ? computeSearchMatchInfo(entry, profile) : null;
+        const mapped = mapRegion(entry.country, entry.region);
+        card.innerHTML = `
+          <strong>${entry.name}</strong>
+          <div class="badge">${mapped}${info?.eligibility ? ` · ${info.eligibility}` : ''}</div>
+          ${info ? `<p class="section-sub">Major fit score: ${info.fitScore.toFixed(1)}</p>` : ''}
+          ${info ? `<p class="section-sub">Typical total needed: ${info.threshold}+</p>` : ''}
+          ${info ? `<p class="section-sub">Required HL: ${info.requiredHLText || 'None'} · Your HL min: ${info.minRequired || '—'}</p>` : ''}
+          <p class="section-sub">${entry.country}</p>
+        `;
+        searchResults.appendChild(card);
+      });
+
+      if (!list.length) {
+        searchResults.innerHTML = '<p>No universities found for this selection.</p>';
+      }
+
+      showPage('search');
+    }
+
+    function runFilterSearch() {
+      const budget = Number(filterBudget?.value) || 0;
+      const minScore = Number(filterScore?.value) || 0;
+      const region = filterRegion?.value || 'Any region';
+
+      const results = allUniversitiesData
+        .map(entry => {
+          const mapped = mapRegion(entry.country, entry.region);
+          const tuition = estimateTuition(entry, 'international');
+          return { ...entry, mapped, tuition };
+        })
+        .filter(entry => (region === 'Any region' || entry.mapped === region))
+        .filter(entry => entry.tuition <= budget)
+        .map(entry => {
+          const threshold = expectedScoreThreshold(parseRank(entry.rank), 'DP');
+          const scoreGap = minScore - threshold;
+          return { ...entry, threshold, scoreGap };
+        })
+        .filter(entry => entry.scoreGap >= -2)
+        .sort((a, b) => b.scoreGap - a.scoreGap)
+        .slice(0, 20);
+
+      searchSummary.textContent = results.length
+        ? `Filtered universities (showing up to 20):`
+        : 'No universities match those filters.';
+
+      searchResults.innerHTML = '';
+      const profile = getSearchProfile();
+      results.forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'result-card';
+        const info = profile ? computeSearchMatchInfo(entry, profile) : null;
+        card.innerHTML = `
+          <strong>${entry.name}</strong>
+          <div class="badge">${entry.mapped}${info?.eligibility ? ` · ${info.eligibility}` : ''}</div>
+          ${info ? `<p class="section-sub">Major fit score: ${info.fitScore.toFixed(1)}</p>` : ''}
+          <p class="section-sub">Typical total needed: ${entry.threshold}+</p>
+          ${info ? `<p class="section-sub">Required HL: ${info.requiredHLText || 'None'} · Your HL min: ${info.minRequired || '—'}</p>` : ''}
+          <p class="section-sub">Est. tuition: $${Math.round(entry.tuition).toLocaleString()}</p>
+        `;
+        searchResults.appendChild(card);
+      });
+
+      showPage('search');
+    }
+
+    function buildSearchHLFields() {
+      if (!searchHLFields) return;
+      searchHLFields.innerHTML = '';
+      const major = searchMajor?.value;
+      if (!major) return;
+      const req = majorRequirements[major] || { requiredHLGroups: [] };
+      const groups = req.requiredHLGroups || [];
+      groups.forEach(group => {
+        const label = formatRequiredHL([group]);
+        const field = document.createElement('div');
+        field.className = 'field';
+        field.innerHTML = `
+          <label>${label} HL grade</label>
+          <input type="number" min="1" max="7" value="6" />
+        `;
+        searchHLFields.appendChild(field);
+      });
+
+      Array.from(searchHLFields.querySelectorAll('input')).forEach(input => {
+        input.addEventListener('input', () => {
+          const query = searchInput.value.trim();
+          if (query.length >= 2 && !searchScope.value) {
+            runSearch(query);
+          }
+        });
+      });
+    }
+
+    function getSearchProfile() {
+      const major = searchMajor?.value;
+      if (!major) return null;
+      const path = searchPath?.value || 'DP';
+      const total = Number(searchTotal?.value) || 0;
+      const req = majorRequirements[major] || { requiredHLGroups: [], requiredHLMin: 6 };
+      const grades = Array.from(searchHLFields?.querySelectorAll('input') || []).map(input => Number(input.value) || 0);
+      const minRequired = grades.length ? Math.min(...grades) : 0;
+      return {
+        major,
+        path,
+        total,
+        req,
+        minRequired,
+        requiredHLText: formatRequiredHL(req.requiredHLGroups || [])
+      };
+    }
+
+    function computeSearchMatchInfo(entry, profile) {
+      const rankValue = parseRank(entry.rank);
+      const threshold = expectedScoreThreshold(rankValue, profile.path);
+      const gap = profile.total ? profile.total - threshold : 0;
+      const eligibility = profile.total
+        ? gap >= 2
+          ? 'Likely'
+          : gap >= 0
+            ? 'Target'
+            : gap >= -2
+              ? 'Reach'
+              : 'Below'
+        : '';
+      const majorScore = scoreForMajor(entry, profile.major);
+      const minTarget = profile.req.requiredHLMin || 6;
+      const subjectFactor = profile.minRequired ? Math.min(1, profile.minRequired / minTarget) : 1;
+      const scoreMultiplier = profile.total ? Math.min(1, profile.total / threshold) : 1;
+      const fitScore = majorScore * scoreMultiplier * subjectFactor;
+      return {
+        threshold,
+        eligibility,
+        fitScore,
+        minRequired: profile.minRequired,
+        requiredHLText: profile.requiredHLText
+      };
+    }
+
+    function similarityScore(query, target) {
+      const q = query.toLowerCase();
+      const t = target.toLowerCase();
+      if (t.includes(q)) return 100 - (t.length - q.length);
+      const qTokens = q.split(/\s+/);
+      let score = 0;
+      qTokens.forEach(token => {
+        if (t.includes(token)) score += 10;
+      });
+      score += Math.max(0, 8 - levenshtein(q, t));
+      return score;
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length;
+      const n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i += 1) dp[i][0] = i;
+      for (let j = 0; j <= n; j += 1) dp[0][j] = j;
+      for (let i = 1; i <= m; i += 1) {
+        for (let j = 1; j <= n; j += 1) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[m][n];
+    }
+
+    pages.forEach(page => {
+      if (page.id !== 'home') {
+        page.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
